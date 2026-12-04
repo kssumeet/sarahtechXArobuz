@@ -197,13 +197,15 @@ export function Hero3D({ d }: { d: HomeData }) {
     tl.from(q("[data-line] > span"), { yPercent: 110, rotate: 4, duration: 1.1, stagger: 0.09 })
       .from(q("[data-fade]"), { y: 24, opacity: 0, duration: 0.8, stagger: 0.08 }, "-=0.7")
       .fromTo(scene, { ["--rz0" as string]: "-80deg", ["--rx0" as string]: "74deg" }, { ["--rz0" as string]: "-38deg", ["--rx0" as string]: "56deg", duration: 1.6 }, 0.1)
-      .from(q("[data-lift]"), { scale: 0.7, opacity: 0, duration: 1.4 }, 0.1);
+      // Transform-only (no fade from 0): the city and cast are the page's largest paint (LCP), so they
+      // must stay visible from the first frame or the browser waits for this animation to count it.
+      .from(q("[data-lift]"), { scale: 0.82, duration: 1.4 }, 0.1);
     q("[data-bar]").forEach((b, i) => {
       const h = Number(b.dataset.h);
       tl.fromTo(b, { ["--h" as string]: 0 }, { ["--h" as string]: h, duration: 1.3, ease: "elastic.out(1,0.6)" }, 0.5 + i * 0.12);
     });
     tl.from(q("[data-pill]"), { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(2.4)", stagger: 0.1 }, 1.1)
-      .from(q("[data-char]"), { y: 60, opacity: 0, duration: 0.8, ease: "back.out(1.8)", stagger: 0.12 }, 1.2)
+      .from(q("[data-char]"), { y: 40, duration: 0.8, ease: "back.out(1.8)", stagger: 0.12 }, 0.6)
       .from(q("[data-coin]"), { scale: 0, duration: 0.6, ease: "back.out(2)", stagger: 0.08 }, 1.4);
 
     // scroll: the city spins away and lifts as you leave the hero
