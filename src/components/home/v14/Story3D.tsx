@@ -210,7 +210,7 @@ export function Story3D({ d }: { d: HomeData }) {
       <div className="relative z-10 mx-auto w-[calc(100%-1.5rem)] max-w-[1440px] pt-24 sm:w-[calc(100%-3rem)] md:pt-32">
         <div className="max-w-[440px]">
           <p data-fade className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.75rem] font-bold ring-1 ring-white/25 backdrop-blur-md">
-            <IconGlobe size={14} className="text-[#ffd23f]" /> Saratech × Arobuz
+            <IconGlobe size={14} className="text-[#ffd23f]" /> Sarahtech × Arobuz
           </p>
           <h1 id="hero-title" data-fade className="mt-4 font-display text-[clamp(1.9rem,1.2rem+2.2vw,3.3rem)] leading-[1.02] font-extrabold tracking-[-0.04em]">
             The team behind <span className="text-[#ffd23f]">100+ brands</span>, now in the USA.

@@ -1,6 +1,6 @@
 /**
  * About — v13d: same art direction as the homepage (live artwork backdrop, frosted panels,
- * threads, 3D cast). Tells the Saratech × Arobuz partnership story honestly: Saratech is the
+ * threads, 3D cast). Tells the Sarahtech × Arobuz partnership story honestly: Sarahtech is the
  * US brand; the track record shown is Arobuz's published work.
  */
 import type { Metadata } from "next";
@@ -33,7 +33,7 @@ import {
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Saratech is the US partner of Arobuz, the growth agency behind 100+ brands. Strategy built for the US market, delivered by a proven team.",
+  description: "Sarahtech is the US partner of Arobuz, the growth agency behind 100+ brands. Strategy built for the US market, delivered by a proven team.",
   alternates: { canonical: "/about" },
 };
 
@@ -57,13 +57,13 @@ export default function AboutPage() {
         <div className={`${F} grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-10`}>
           <div>
             <Kicker n="00" icon={<IconUsers size={14} />}>
-              About Saratech
+              About Sarahtech
             </Kicker>
             <h1 id="about-title" className="mt-4 font-display text-[clamp(1.9rem,1.3rem+2.4vw,3.2rem)] leading-[1.04] font-extrabold tracking-[-0.04em] xl:text-[3.8rem]">
               A US growth brand, backed by a team that’s <span className="grad-text">already grown 100+ brands.</span>
             </h1>
             <p className="mt-4 max-w-[54ch] text-[0.98rem] leading-relaxed text-[var(--text-muted)] sm:text-[1.0625rem]">
-              Saratech is the US partner of Arobuz, the growth agency behind Zukpack, NTPL, Meena Elements and more than 100 other brands. We pair strategy built for American buyers with a team that has done this work, and published the results, many times over.
+              Sarahtech is the US partner of Arobuz, the growth agency behind Zukpack, NTPL, Meena Elements and more than 100 other brands. We pair strategy built for American buyers with a team that has done this work, and published the results, many times over.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               <Chips
@@ -85,13 +85,13 @@ export default function AboutPage() {
           </div>
 
           {/* Partnership scene */}
-          <div className="relative overflow-hidden rounded-[24px] p-4 sm:p-6" aria-label="Saratech plus Arobuz equals your US growth team">
+          <div className="relative overflow-hidden rounded-[24px] p-4 sm:p-6" aria-label="Sarahtech plus Arobuz equals your US growth team">
             <div className="absolute inset-0">
               <ArtCanvas palette={palettes.grape} seed={2.6} zoom={1.1} />
             </div>
             <div className="relative grid grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-3">
               {[
-                { name: "Saratech", pose: "wave" as const, items: ["US brand & partner", "US-market strategy", "Your point of contact"], c: tone[1] },
+                { name: "Sarahtech", pose: "wave" as const, items: ["US brand & partner", "US-market strategy", "Your point of contact"], c: tone[1] },
                 { name: "Arobuz", pose: "tablet" as const, items: ["100+ brands grown", "16 published case studies", "Full specialist team"], c: tone[2] },
               ].map((p, i) => (
                 <div key={p.name} className={i ? "col-start-3" : ""}>
@@ -138,10 +138,10 @@ export default function AboutPage() {
               </h2>
               <div className="mt-4 space-y-3 text-[0.98rem] leading-relaxed text-[var(--text-muted)]">
                 <p>
-                  A new agency usually asks you to take its word for it. We’d rather show you. Saratech was set up to bring Arobuz’s growth team to US brands, so every result on this site is real, published work, credited to the team that delivered it.
+                  A new agency usually asks you to take its word for it. We’d rather show you. Sarahtech was set up to bring Arobuz’s growth team to US brands, so every result on this site is real, published work, credited to the team that delivered it.
                 </p>
                 <p>
-                  Arobuz has spent years combining channels, not selling them one at a time: SEO with content, paid ads with landing pages that convert, social with influencers. Saratech brings that playbook to the US market and shapes the strategy around American buyers.
+                  Arobuz has spent years combining channels, not selling them one at a time: SEO with content, paid ads with landing pages that convert, social with influencers. Sarahtech brings that playbook to the US market and shapes the strategy around American buyers.
                 </p>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function AboutPage() {
               <span aria-hidden className="absolute top-6 bottom-6 left-[1.35rem] w-[3px] rounded-full bg-gradient-to-b from-[#ff5a36] via-[#ff2e7e] to-[#7b2cff]" />
               {[
                 [IconTrophy, "Arobuz grows 100+ brands", "Retail, export, manufacturing, real estate, education and more."],
-                [IconUsers, "Saratech and Arobuz partner up", "One team, with Saratech as the US brand and your point of contact."],
+                [IconUsers, "Sarahtech and Arobuz partner up", "One team, with Sarahtech as the US brand and your point of contact."],
                 [IconGlobe, "Built for US brands", "The same playbook, shaped around American buyers and channels."],
               ].map(([I, t, s], i) => {
                 const Ic = I as typeof IconTrophy;
@@ -266,7 +266,7 @@ export default function AboutPage() {
                   Meet the people doing the work.
                 </h2>
                 <p className="mt-3 max-w-[52ch] text-[0.98rem] leading-relaxed text-[var(--text-muted)]">
-                  Strategists, designers, writers, developers and ad specialists. This is the Arobuz team that delivers Saratech’s campaigns, the same people behind every case study on this site.
+                  Strategists, designers, writers, developers and ad specialists. This is the Arobuz team that delivers Sarahtech’s campaigns, the same people behind every case study on this site.
                 </p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   <Chips
@@ -281,13 +281,13 @@ export default function AboutPage() {
               </div>
               <figure className="relative">
                 <div className="relative aspect-[3/2] overflow-hidden rounded-[22px] shadow-[0_30px_60px_-30px_rgb(29_11_54/0.6)] ring-4 ring-white">
-                  <Image src={teamPhoto.src} alt="The Arobuz team, Saratech’s delivery partner" fill sizes="(min-width: 960px) 50vw, 100vw" className="object-cover" />
+                  <Image src={teamPhoto.src} alt="The Arobuz team, Sarahtech’s delivery partner" fill sizes="(min-width: 960px) 50vw, 100vw" className="object-cover" />
                 </div>
                 <Bubble className="-top-5 right-4" tail="right">
                   Say hi to the team!
                 </Bubble>
                 <Person pose="wave" className="absolute -bottom-4 -left-6 hidden w-24 sm:block" />
-                <figcaption className="mt-3 text-center text-[0.8125rem] text-[var(--text-muted)]">The Arobuz team, Saratech’s delivery partner</figcaption>
+                <figcaption className="mt-3 text-center text-[0.8125rem] text-[var(--text-muted)]">The Arobuz team, Sarahtech’s delivery partner</figcaption>
               </figure>
             </div>
           </section>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { services, servicesOverview } from "@/content/arobuz/services";
 import { homeData } from "@/components/home/award/data";
-import { proofFor } from "@/content/saratech/serviceProof";
+import { proofFor } from "@/content/sarahtech/serviceProof";
 import Image from "@/components/ui/RemoteImage";
 import { ArtCta, F, H2, Kicker, svcIcon, tone } from "@/components/home/art/ArtHome";
 import { ArtBackdrop, PageFx, Thread } from "@/components/home/art/Flow";
@@ -12,7 +12,7 @@ import { IconCart, IconCode, IconCompass, IconLayers, IconMegaphone, IconSpark, 
 
 export const metadata: Metadata = {
   title: "Services",
-  description: servicesOverview.metaDescription ?? "Growth marketing services for US brands from Saratech, delivered with Arobuz.",
+  description: servicesOverview.metaDescription ?? "Growth marketing services for US brands from Sarahtech, delivered with Arobuz.",
   alternates: { canonical: "/services" },
 };
 

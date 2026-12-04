@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, services } from "@/content/arobuz/services";
 import { homeData } from "@/components/home/award/data";
-import { proofFor } from "@/content/saratech/serviceProof";
+import { proofFor } from "@/content/sarahtech/serviceProof";
 import { ArtCta, F, H2, Kicker, svcIcon, tone } from "@/components/home/art/ArtHome";
 import { ArtBackdrop, PageFx, Thread } from "@/components/home/art/Flow";
 import { Bubble, Person } from "@/components/home/art/Characters";
@@ -117,8 +117,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   </h2>
                   <p className="mt-2 max-w-[60ch] text-[0.92rem] text-[var(--text-muted)]">
                     {proof.related
-                      ? `No published case study is about ${m.short.toLowerCase()} on its own yet. These projects from Arobuz, Saratech’s partner, used closely related work.`
-                      : "Published projects by Arobuz, Saratech’s partner, that included this service."}
+                      ? `No published case study is about ${m.short.toLowerCase()} on its own yet. These projects from Arobuz, Sarahtech’s partner, used closely related work.`
+                      : "Published projects by Arobuz, Sarahtech’s partner, that included this service."}
                   </p>
                 </div>
                 <Link href="/work" className="inline-flex items-center gap-1.5 text-[0.9rem] font-bold text-[#7b2cff]">

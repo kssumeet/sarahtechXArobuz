@@ -1,4 +1,5 @@
 import { MotionBoot } from "@/motion/MotionBoot";
+import { PageTransition } from "@/components/layout/PageTransition";
 
 /**
  * The reveal engine is mounted HERE, not in the root layout: the layout hydrates
@@ -11,6 +12,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
+      <PageTransition />
       <MotionBoot />
     </>
   );

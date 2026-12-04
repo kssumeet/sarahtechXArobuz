@@ -7,7 +7,7 @@
  *  [data-count]          → number count-up when scrolled into view
  *  [data-draw]           → line that draws with scroll
  *  [data-clip]           → image unmask on scroll
- *  [data-magnetic]       → button drifts toward the cursor (desktop only)
+ *  [data-magnetic], .btn-primary → button drifts toward the cursor (desktop only)
  *  [data-spotlight]      → cursor-following glow (CSS reads --mx / --my)
  *  [data-progress]       → page scroll progress bar
  * Returns a cleanup function.
@@ -82,7 +82,8 @@ export function runEffects(profile: MotionProfile): () => void {
     });
 
     /* ----------------------------- magnetic ----------------------------- */
-    $("[data-magnetic]").forEach((el) => {
+    // v16q: every primary button is magnetic site-wide, plus anything marked [data-magnetic]
+    $("[data-magnetic], .btn-primary").forEach((el) => {
       const qx = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
       const qy = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
       const move = (e: PointerEvent) => {

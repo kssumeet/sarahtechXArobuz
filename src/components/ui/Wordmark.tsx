@@ -1,6 +1,7 @@
 /**
- * Saratech logo (v1, designed in-house — replace when an official logo exists).
- * Mark: a rounded tile with an "S" drawn as a rising growth line ending in a dot.
+ * Sarahtech logo. Mark: a gradient tile with an "S" drawn as a rising growth line ending in a dot.
+ * Wordmark: "Sarah" in ink + "tech" in the accent. Master files (outlined SVG + PNG) live in
+ * public/brand/; favicon, app icons and the social card are in src/app/ (Next file conventions).
  */
 export function LogoMark({ size = 32, className = "" }: { size?: number; className?: string }) {
   return (
@@ -28,12 +29,13 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
 export function Wordmark({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark />
+      <LogoMark className="drop-shadow-[0_2px_6px_rgb(29_11_54/0.28)]" />
       <span
         className="font-display text-[1.375rem] leading-none font-extrabold tracking-[-0.03em]"
-        style={{ color: tone === "light" ? "#ffffff" : "var(--color-ink)" }}
+        // Light halo keeps the dark wordmark legible over the vivid page artwork.
+        style={tone === "light" ? { color: "#ffffff" } : { color: "var(--color-ink)", textShadow: "0 0 14px rgb(255 255 255 / 0.85), 0 0 4px rgb(255 255 255 / 0.9)" }}
       >
-        Saratech
+        Sarah<span style={{ color: tone === "light" ? "#ffd23f" : "#5b14d4" }}>tech</span>
       </span>
     </span>
   );

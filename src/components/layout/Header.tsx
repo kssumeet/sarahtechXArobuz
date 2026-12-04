@@ -16,7 +16,6 @@ import { getProfile } from "@/motion/env";
 
 export function Header() {
   const [theme, setTheme] = useState<string>("paper");
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setSolid] = useState(false);
   // over a dark section the (black-lettered) logo needs the light surface behind it
   const [overDark, setOverDark] = useState(false);
@@ -49,19 +48,15 @@ export function Header() {
     return () => io.disconnect();
   }, [pathname]);
 
-  // Hide on scroll down / show on scroll up.
+  // Solid background once the page scrolls. The header always stays visible (owner request, v16m).
   useEffect(() => {
-    let last = window.scrollY;
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
         const y = window.scrollY;
-        const focusedInside = headerRef.current?.contains(document.activeElement);
         setSolid(y > 8);
-        setHidden(y > 240 && y > last && !focusedInside);
-        last = y;
         ticking = false;
       });
     };
@@ -147,14 +142,13 @@ export function Header() {
         data-theme={effectiveTheme}
         className="fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-[480ms] ease-[var(--ease-signal)]"
         style={{
-          transform: hidden && !open ? "translateY(-100%)" : "translateY(0)",
           background: open ? "var(--surface)" : solid ? "color-mix(in srgb, var(--surface) 92%, transparent)" : "transparent",
           backdropFilter: solid && !open ? "blur(14px) saturate(1.4)" : undefined,
           WebkitBackdropFilter: solid && !open ? "blur(14px) saturate(1.4)" : undefined,
           borderBottom: `1px solid ${solid && !open ? "var(--line)" : "transparent"}`,
         }}
       >
-        <div className="container-wide flex h-16 items-center justify-between gap-6 md:h-20">
+        <div className="site site-pad flex h-16 items-center justify-between gap-6 md:h-20">
           <Link href="/" className="relative z-10 -m-2 p-2">
             <Wordmark />
           </Link>
@@ -201,7 +195,7 @@ export function Header() {
           data-theme="dark"
           className="fixed inset-0 z-40 flex flex-col overflow-y-auto pt-24 pb-10"
         >
-          <nav aria-label="Menu" className="container-wide flex-1">
+          <nav aria-label="Menu" className="site site-pad flex-1">
             <ul className="border-t border-[var(--line)]">
               {primaryNav.map((item, i) => (
                 <li key={item.href} className="overflow-hidden border-b border-[var(--line)]">
@@ -218,7 +212,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="container-wide mt-10">
+          <div className="site site-pad mt-10">
             <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary w-full">
               Book a strategy call <ArrowRight size={18} />
             </Link>

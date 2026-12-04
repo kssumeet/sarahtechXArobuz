@@ -57,7 +57,7 @@ const svcIcon: Record<string, Ico> = {
   "amazon-and-ecommerce": IconCart,
   "analytics-and-automation": IconGauge,
 };
-const navIcon: Record<string, Ico> = { "/services": IconLayers, "/work": IconTrophy, "/about": IconUsers, "/insights": IconBook, "/contact": IconMessage };
+const navIcon: Record<string, Ico> = { "/services": IconLayers, "/work": IconTrophy, "/about": IconUsers, "/insights": IconBook, "/tools": IconGauge, "/contact": IconMessage };
 const tone = ["#ff5a36", "#ff2e7e", "#7b2cff", "#ffb800", "#00b37e", "#2f6bff"];
 
 export function Footer() {
@@ -84,7 +84,7 @@ export function Footer() {
         <div className="absolute inset-0 opacity-90">
           <ArtCanvas palette={palettes.sunset} seed={5.5} zoom={0.9} interactive={false} />
         </div>
-        <div className="wall relative py-5 sm:py-7">
+        <div className="wall relative py-5 [mask-image:linear-gradient(90deg,#000_0,#000_calc(100%-11rem),transparent_calc(100%-5.5rem))] sm:py-7 sm:[mask-image:linear-gradient(90deg,#000_0,#000_calc(100%-15rem),transparent_calc(100%-8rem))]">
           <div className="wall-track" style={{ "--wall-speed": "28s" } as React.CSSProperties}>
             {[0, 1, 2, 3].map((k) => (
               <span key={k} aria-hidden={k > 0} className="shrink-0 pr-8 font-display text-[clamp(2.2rem,1.4rem+4vw,5.5rem)] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap text-white drop-shadow-[0_6px_20px_rgb(29_11_54/0.45)] motion-reduce:[&:not(:first-child)]:hidden">
@@ -98,7 +98,7 @@ export function Footer() {
         </span>
       </Link>
 
-      <div className="relative mx-auto w-[calc(100%-1.25rem)] max-w-[1180px] pt-14 sm:w-[calc(100%-3rem)] xl:max-w-[1400px]">
+      <div className="site site-pad relative pt-14">
         <div aria-hidden className="pointer-events-none absolute -top-10 -left-40 -z-10 h-80 w-80 rounded-full bg-[#7b2cff] opacity-30 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute top-40 -right-40 -z-10 h-80 w-80 rounded-full bg-[#ff2e7e] opacity-25 blur-3xl" />
 
@@ -112,7 +112,7 @@ export function Footer() {
                 <IconGlobe size={20} />
               </span>
               <p className="text-[0.8125rem] leading-snug text-white/80">
-                <strong className="block text-white">Saratech × Arobuz</strong>
+                <strong className="block text-white">Sarahtech × Arobuz</strong>
                 The US partner of the growth team behind 100+ brands.
               </p>
             </div>
@@ -261,13 +261,13 @@ export function Footer() {
 
       {/* giant wordmark */}
       <div aria-hidden className="relative mt-10 overflow-hidden select-none">
-        <p className="grad-text translate-y-[18%] text-center font-display text-[clamp(4.5rem,1rem+19vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.06em]">Saratech</p>
+        <p className="grad-text translate-y-[18%] text-center font-display text-[clamp(4.5rem,1rem+19vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.06em]">Sarahtech</p>
       </div>
 
       <div className="relative border-t border-white/10 bg-[#0e041c]">
-        <div className="mx-auto flex w-[calc(100%-1.25rem)] max-w-[1180px] flex-col gap-4 py-5 sm:w-[calc(100%-3rem)] sm:flex-row sm:items-center sm:justify-between xl:max-w-[1400px]">
+        <div className="site site-pad flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[0.8125rem] text-white/55">
-            © {year} Saratech · in partnership with Arobuz. All rights reserved.
+            © {year} Sarahtech · in partnership with Arobuz. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5 text-[0.8125rem] text-white/70">
             <Link href="/privacy-policy" className="hover:text-white">

@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { company } from "@/content/site";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: `${company.name}: growth engines for ambitious businesses`,
+    short_name: company.name,
+    description: company.proposition,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#ffffff",
+    theme_color: "#7b2cff",
+    icons: [
+      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/brand/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
+}

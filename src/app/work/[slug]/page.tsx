@@ -1,7 +1,7 @@
 /**
  * Case study — v13d: homepage art direction (artwork backdrop, frosted panels, threads,
  * 3D cast, infographics). Results are shown exactly as Arobuz published them and the work is
- * credited to Arobuz, Saratech's partner.
+ * credited to Arobuz, Sarahtech's partner.
  */
 import type { Metadata } from "next";
 import Image from "@/components/ui/RemoteImage";
@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <span className="text-[var(--color-ink)]">{c.client}</span>
             </nav>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-[0.75rem] font-semibold sm:text-[0.8125rem]">
-              <IconTrophy size={15} className="text-[#ff5a36]" /> Case study · delivered by Arobuz, Saratech’s partner
+              <IconTrophy size={15} className="text-[#ff5a36]" /> Case study · delivered by Arobuz, Sarahtech’s partner
             </p>
             <h1 id="case-title" className="mt-3 font-display text-[clamp(2.2rem,1.5rem+3vw,4rem)] leading-[1] font-extrabold tracking-[-0.04em]">
               <span className="grad-text">{c.client}</span>

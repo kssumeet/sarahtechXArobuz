@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SARATECH — DESIGN TOKENS (v7)
+   SARAHTECH — DESIGN TOKENS (v7)
    Deep navy ink, confident blue (#3355FF), fresh mint highlight (#2BD9A8),
    cool light greys. Plus Jakarta Sans (display) · Inter (text).
-   (Token names are legacy; values are the Saratech brand.)
+   (Token names are legacy; values are the Sarahtech brand.)
    ========================================================================== */
 
 @theme {
@@ -17,8 +17,8 @@
   --color-ink-soft: #2e1552;
   --color-stone-600: #54486a; /* muted text */
   --color-stone-500: #62577a; /* faint text ≥ 4.5:1 */
-  --color-clay-600: #6a1fe0; /* Saratech blue — links, accents (AA on white) */
-  --color-clay-400: #7b2cff; /* Saratech blue — fills */
+  --color-clay-600: #6a1fe0; /* Sarahtech blue — links, accents (AA on white) */
+  --color-clay-400: #7b2cff; /* Sarahtech blue — fills */
   --color-clay-100: #f1e9ff;
   --color-sage-700: #0c7a5c; /* mint, dark (text) */
   --color-sage-300: #8deacb;
@@ -207,7 +207,26 @@
   }
 }
 
+/* One shared frame for header, hero, panels and footer (v16m "re-align everything").
+   .site = outer edge (panel edge); .site-pad = inset that matches panel padding, so the logo,
+   hero text, panel content and footer text all start on the same line. */
+:root {
+  --site-max: 1240px;
+  --site-gutter: 0.625rem;
+  --site-pad: 1rem;
+}
+@media (min-width: 37.5rem) { :root { --site-gutter: 1.5rem; --site-pad: 1.75rem; } }
+@media (min-width: 60rem) { :root { --site-pad: 2.25rem; } }
+@media (min-width: 105rem) { :root { --site-max: 1400px; --site-pad: 3rem; } }
+
 @layer components {
+  .site {
+    width: min(var(--site-max), calc(100% - var(--site-gutter) * 2));
+    margin-inline: auto;
+  }
+  .site-pad {
+    padding-inline: var(--site-pad);
+  }
   .container-grid {
     width: 100%;
     max-width: calc(var(--grid-max) + var(--grid-margin) * 2);
@@ -941,3 +960,14 @@
 /* the homepage finale already has the whole cast on stage: no second cast in the footer there */
 body:has(#start) [data-footer-cast] { display: none; }
 body:has(#start[data-guide]) footer { margin-top: 0; }
+
+/* v16p builds strip: slow auto-glide, pauses on hover/focus; a plain swipe row for reduced motion */
+.builds-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.builds-track { animation: builds-glide 60s linear infinite; }
+.builds-strip:hover .builds-track, .builds-strip:focus-within .builds-track { animation-play-state: paused; }
+@keyframes builds-glide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .builds-strip { overflow-x: auto; mask-image: none; }
+  .builds-track { animation: none; }
+  .builds-track > [aria-hidden="true"] { display: none; }
+}

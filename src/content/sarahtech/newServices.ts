@@ -1,5 +1,5 @@
 /**
- * Services added by Saratech (not on arobuz.com). Copy drafted for owner approval, 2026-12-05.
+ * Services added by Sarahtech (not on arobuz.com). Copy drafted for owner approval, 2026-12-05.
  * Rules: describe the work plainly; no invented statistics, results, clients, prices or testimonials.
  * Results only come from real case studies (Branding links to Arobuz's published branding work).
  */
@@ -30,7 +30,7 @@ export const newServices: NewService[] = [
     slug: "branding-and-identity",
     name: "Branding & identity",
     seoTitle: "Branding & Brand Identity Design for US Brands",
-    metaDescription: "Brand strategy, logo and visual identity, packaging and brand guidelines from the Saratech × Arobuz team.",
+    metaDescription: "Brand strategy, logo and visual identity, packaging and brand guidelines from the Sarahtech × Arobuz team.",
     intro: [
       "We build brands people remember: a clear position, a name and logo that fit, and a visual identity that works everywhere from your website to your packaging. The same team has branded businesses across retail, hospitality, food and manufacturing.",
     ],

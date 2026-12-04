@@ -1,11 +1,11 @@
 /**
- * Saratech — company configuration.
+ * Sarahtech — company configuration.
  * Contact details are pending (owner will supply USA details). Unknown values are
  * null and the UI falls back to the contact form — nothing is invented.
  */
 
 export const company = {
-  name: "Saratech",
+  name: "Sarahtech",
   positioning: "We build the growth engines behind ambitious businesses.",
   proposition:
     "Strategy, creativity, technology and performance — integrated to help businesses build stronger brands, reach more customers and grow.",
@@ -30,18 +30,19 @@ export const trust = {
   awards: [] as string[],
 };
 
-/** Social profiles — none confirmed for Saratech yet. */
+/** Social profiles — none confirmed for Sarahtech yet. */
 export const socials: readonly { label: string; href: string }[] = [];
 
 export const primaryNav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
+  { label: "Free tools", href: "/tools" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
-/** Set NEXT_PUBLIC_SITE_URL once the Saratech domain is confirmed. On Vercel it falls back to the
+/** Set NEXT_PUBLIC_SITE_URL once the Sarahtech domain is confirmed. On Vercel it falls back to the
  *  project's production URL (a system env var Vercel exposes to Next.js builds). */
 const vercelUrl = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL;
 export const siteUrl = (

@@ -1,8 +1,8 @@
 /**
- * Saratech: Google Sheets lead logger (Google Apps Script web app).
+ * Sarahtech: Google Sheets lead logger (Google Apps Script web app).
  *
  * Setup (5 minutes, see DEPLOYMENT.md §3):
- *  1. Create a Google Sheet ("Saratech leads"). Extensions → Apps Script. Paste this file.
+ *  1. Create a Google Sheet ("Sarahtech leads"). Extensions → Apps Script. Paste this file.
  *  2. Project Settings → Script properties → add  SECRET = <a long random string>.
  *  3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
  *  4. Copy the /exec URL into Vercel as SHEETS_WEBHOOK_URL, and the secret as SHEETS_WEBHOOK_SECRET.
@@ -13,6 +13,8 @@
 const COLUMNS = [
   "submittedAt", "source", "name", "email", "company", "market", "website",
   "service", "budget", "enquiry", "message", "freeEmailDomain", "page", "status",
+  // Free tools (/tools): which tool, the score shown, and the report the visitor unlocked.
+  "tool", "score", "report",
 ];
 
 function doPost(e) {

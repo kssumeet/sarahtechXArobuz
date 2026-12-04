@@ -12,6 +12,11 @@
  * A submission counts as delivered when at least one TEAM channel (1–3) succeeds, so a lead is
  * never lost silently and the visitor is never told "sent" when nothing reached the team.
  */
+import { siteUrl } from "@/content/site";
+
+/** PNG (not SVG: Gmail and Outlook don't render SVG), 744×160, shown at 186×40. */
+const LOGO = () =>
+  `<img src="${siteUrl}/brand/sarahtech-logo.png" width="186" height="40" alt="Sarahtech" style="display:block;border:0;height:40px;width:186px">`;
 
 export type Lead = Record<string, string> & {
   submittedAt: string;
@@ -37,6 +42,9 @@ const LABELS: Record<string, string> = {
   budget: "Budget",
   enquiry: "Enquiry type",
   message: "Message",
+  tool: "Free tool",
+  score: "Tool score",
+  report: "Tool report",
 };
 
 const esc = (s: string) =>
@@ -65,9 +73,10 @@ function alertEmail(lead: Lead) {
     from: env("LEAD_FROM_EMAIL"),
     to: env("LEAD_NOTIFY_TO").split(",").map((s) => s.trim()).filter(Boolean),
     reply_to: lead.email,
-    subject: `New lead: ${lead.name} (${lead.company})${lead.service ? ` · ${lead.service}` : ""}`,
+    subject: `New lead: ${lead.name}${lead.company ? ` (${lead.company})` : ""}${lead.tool ? ` · free ${lead.tool} · score ${lead.score}` : lead.service ? ` · ${lead.service}` : ""}`,
     html: `<div style="font-family:Arial,sans-serif;max-width:600px">
-<h2 style="color:#1d0b36;margin:0 0 4px">New website enquiry</h2>
+${LOGO()}
+<h2 style="color:#1d0b36;margin:20px 0 4px">New website enquiry</h2>
 <p style="color:#6b5a85;margin:0 0 16px;font-size:13px">${esc(lead.source)} · ${esc(lead.submittedAt)}${flag}</p>
 <table style="border-collapse:collapse;font-size:14px">${rows}</table>
 <p style="margin-top:20px;font-size:13px;color:#6b5a85">Reply to this email to answer ${esc(lead.name)} directly.</p></div>`,
@@ -87,19 +96,20 @@ function autoReply(lead: Lead) {
     ...(replyTo ? { reply_to: replyTo } : {}),
     subject: "We’ve got your message. Here’s what happens next",
     html: `<div style="font-family:Arial,sans-serif;max-width:560px;color:#1d0b36;line-height:1.55">
-<div style="height:6px;background:linear-gradient(90deg,#ff5a36,#ff2e7e,#7b2cff);border-radius:3px"></div>
+${LOGO()}
+<div style="height:6px;margin-top:20px;background:#ff2e7e;background:linear-gradient(90deg,#ff5a36,#ff2e7e,#7b2cff);border-radius:3px"></div>
 <h2 style="margin:24px 0 8px">Thanks, ${esc(first)}!</h2>
-<p>Your enquiry is with the Saratech team. Here’s what happens next:</p>
+<p>Your enquiry is with the Sarahtech team. Here’s what happens next:</p>
 <ol style="padding-left:20px">
 <li><b>We review it.</b> A strategist reads your message${lead.website ? ` and takes a look at ${esc(lead.website)}` : ""}.</li>
 <li><b>We reply by email</b>, usually within one business day, with questions or a time to talk.</li>
 <li><b>We plan together.</b> If we’re a fit, you get a clear plan before any commitment.</li>
 </ol>
 <p>Need to add something? Just reply to this email.</p>
-<p style="margin-top:24px">The Saratech team<br><span style="color:#6b5a85;font-size:13px">US growth partner of Arobuz</span></p>
+<p style="margin-top:24px">The Sarahtech team<br><span style="color:#6b5a85;font-size:13px">US growth partner of Arobuz</span></p>
 <hr style="border:none;border-top:1px solid #eee;margin:24px 0">
 <p style="font-size:12px;color:#8a7aa3">You’re receiving this because you submitted a form on our website. We sent only this message.</p></div>`,
-    text: `Thanks, ${first}!\n\nYour enquiry is with the Saratech team.\n\n1. We review it.\n2. We reply by email, usually within one business day.\n3. If we're a fit, you get a clear plan before any commitment.\n\nNeed to add something? Just reply to this email.\n\nThe Saratech team`,
+    text: `Thanks, ${first}!\n\nYour enquiry is with the Sarahtech team.\n\n1. We review it.\n2. We reply by email, usually within one business day.\n3. If we're a fit, you get a clear plan before any commitment.\n\nNeed to add something? Just reply to this email.\n\nThe Sarahtech team`,
   };
 }
 

@@ -5,7 +5,7 @@
  */
 import raw from "./services.json";
 import { stripBroken } from "./clean";
-import { newServices } from "../saratech/newServices";
+import { newServices } from "../sarahtech/newServices";
 
 const data = stripBroken(raw);
 import type { Faq, Img, Section, Stat, Testimonial } from "./types";
@@ -31,7 +31,7 @@ type RawService = {
 const tidy = (s?: string | null) =>
   (s ?? "")
     .replace(/-->\s*$/g, "")
-    .replace(/\bAROBUS\b/g, "Saratech")
+    .replace(/\bAROBUS\b/g, "Sarahtech")
     .replace(/М/g, "M")
     .replace(/\s*\n\s*/g, " ")
     .replace(/\s{2,}/g, " ")
@@ -95,7 +95,7 @@ function shape(raw: RawService): Service {
     slug: raw.slug,
     sourceUrl: raw.sourceUrl,
     name: tidy(raw.name),
-    seoTitle: tidy(raw.title).replace(/\s*\|\s*Saratech\s*$/i, "").replace(/\s*\|?\s*#1\s*Saratech\s*$/i, ""),
+    seoTitle: tidy(raw.title).replace(/\s*\|\s*Sarahtech\s*$/i, "").replace(/\s*\|?\s*#1\s*Sarahtech\s*$/i, ""),
     metaDescription: raw.metaDescription ? tidy(raw.metaDescription) : null,
     intro: raw.intro.map(tidy),
     hero: sections[0],
@@ -113,7 +113,7 @@ function shape(raw: RawService): Service {
 }
 
 const arobuzServices: Service[] = (data.services as unknown as RawService[]).map(shape);
-/** Services Saratech added (copy written for the site, not imported from arobuz.com). */
+/** Services Sarahtech added (copy written for the site, not imported from arobuz.com). */
 const added: Service[] = newServices.map((n) => ({
   slug: n.slug,
   sourceUrl: "",

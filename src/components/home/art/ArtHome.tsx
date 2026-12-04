@@ -56,8 +56,8 @@ import { TrustStrip } from "./TrustStrip";
 type Ico = (p: { size?: number; className?: string }) => React.ReactNode;
 
 export const F =
-  "relative mx-auto w-[calc(100%-1.25rem)] max-w-[1180px] rounded-[28px] bg-white/[0.86] p-4 shadow-[0_40px_90px_-40px_rgb(29_11_54/0.55)] ring-1 ring-white/80 backdrop-blur-2xl sm:w-[calc(100%-3rem)] sm:rounded-[32px] sm:p-7 md:p-9 xl:max-w-[1400px] xl:p-12";
-const FC = "mx-auto w-[calc(100%-1.25rem)] max-w-[1180px] sm:w-[calc(100%-3rem)] xl:max-w-[1400px]";
+  "site relative rounded-[28px] bg-white/[0.86] p-4 shadow-[0_40px_90px_-40px_rgb(29_11_54/0.55)] ring-1 ring-white/80 backdrop-blur-2xl sm:rounded-[32px] sm:p-7 md:p-9 xl:p-12";
+const FC = "site";
 export const pal = Object.values(palettes);
 export const H2 = "font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] xl:text-[3rem] leading-[1.05] font-extrabold tracking-[-0.03em]";
 export const tone = ["#ff5a36", "#ff2e7e", "#7b2cff", "#ffb800", "#00b37e", "#2f6bff"];
@@ -154,12 +154,12 @@ export function ArtHero({ d }: { d: HomeData }) {
       <div className={`${F} grid items-center gap-7 md:grid-cols-[1.08fr_0.92fr] md:gap-10 xl:gap-14`}>
         <div>
           <p data-hero="pill" className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white px-3 py-1.5 text-[0.75rem] font-semibold sm:text-[0.8125rem]">
-            <IconGlobe size={16} className="text-[#7b2cff]" /> Saratech × Arobuz · growth marketing for US brands
+            <IconGlobe size={16} className="text-[#7b2cff]" /> Sarahtech × Arobuz · growth marketing for US brands
           </p>
           <h1 id="hero-title" className="mt-4 font-display text-[clamp(1.9rem,1.3rem+2.4vw,3.2rem)] leading-[1.04] font-extrabold tracking-[-0.04em] xl:text-[3.8rem]">
             <span className="block overflow-clip">
               <span data-hero="line" className="block">
-                Saratech brings the team behind <span className="grad-text">Zukpack, NTPL and 100+ brands</span>
+                Sarahtech brings the team behind <span className="grad-text">Zukpack, NTPL and 100+ brands</span>
               </span>
             </span>
             <span className="block overflow-clip">
@@ -169,7 +169,7 @@ export function ArtHero({ d }: { d: HomeData }) {
             </span>
           </h1>
           <p data-hero="fade" className="mt-4 max-w-[52ch] text-[0.98rem] leading-relaxed text-[var(--text-muted)] sm:text-[1.0625rem]">
-            Saratech is the US partner of Arobuz, the growth agency behind 100+ brands. You get their proven team for SEO, paid ads, social, content and websites, with strategy built for the US market.
+            Sarahtech is the US partner of Arobuz, the growth agency behind 100+ brands. You get their proven team for SEO, paid ads, social, content and websites, with strategy built for the US market.
           </p>
           <ul data-hero="fade" className="mt-4 flex flex-wrap gap-2">
             <Chips
@@ -296,9 +296,9 @@ export function Results({ d }: { d: HomeData }) {
               Proof
             </Kicker>
             <h2 id="res-title" className={`${H2} mt-3 max-w-[24ch]`}>
-              What the Saratech × Arobuz team has already delivered.
+              What the Sarahtech × Arobuz team has already delivered.
             </h2>
-            <p className="mt-2 max-w-[60ch] text-[0.95rem] text-[var(--text-muted)]">These results come from Arobuz’s published case studies. It’s the same team and playbook Saratech now brings to US brands.</p>
+            <p className="mt-2 max-w-[60ch] text-[0.95rem] text-[var(--text-muted)]">These results come from Arobuz’s published case studies. It’s the same team and playbook Sarahtech now brings to US brands.</p>
           </div>
           <Link href="/work" className="inline-flex items-center gap-1.5 font-bold text-[var(--signal)]">
             All {d.stats.stories} case studies <ArrowRight size={16} />
@@ -335,9 +335,6 @@ export function Results({ d }: { d: HomeData }) {
           </div>
         </div>
         <Clay kind="star" color="#ffd23f" size={74} rotate={12} className="-top-8 -right-5 hidden sm:block" />
-        <span data-float="0.5" className="pointer-events-none absolute -bottom-10 -left-8 hidden sm:block">
-          <Clay kind="donut" color="#7b2cff" size={90} className="relative" />
-        </span>
       </div>
     </section>
   );
@@ -418,9 +415,6 @@ export function Brands({ d }: { d: HomeData }) {
             </p>
           </div>
         </div>
-        <span data-float="0.6" className="pointer-events-none absolute -top-10 -left-6 hidden sm:block">
-          <Clay kind="ball" color="#ff2e7e" size={64} className="relative" />
-        </span>
       </div>
     </section>
   );
@@ -443,7 +437,7 @@ export function ServiceGrid({ d, n = "03", heading = `${services.length} service
           <h2 id="svc-title" className={`${H2} mt-3`}>
             {heading}
           </h2>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--text-muted)]">Delivered by the combined Saratech × Arobuz team. Most clients combine three or more, and one team owns the whole plan.</p>
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--text-muted)]">Delivered by the combined Sarahtech × Arobuz team. Most clients combine three or more, and one team owns the whole plan.</p>
           <div className="relative mt-5 hidden overflow-hidden rounded-[22px] p-4 md:block">
             <ArtImage palette={palettes.sunset} seed={7.7} className="absolute inset-0" w={600} h={600} />
             <ServiceHub
@@ -566,7 +560,7 @@ export function HowWeWork({ n = "04" }: { n?: string } = {}) {
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--color-ink)] text-white">
                   <IconGlobe size={18} />
                 </span>
-                <p className="mt-2 font-display text-[1.05rem] font-extrabold">Saratech</p>
+                <p className="mt-2 font-display text-[1.05rem] font-extrabold">Sarahtech</p>
                 <ul className="mt-1.5 space-y-1 text-[0.75rem] text-[var(--text-muted)] sm:text-[0.8125rem]">
                   <li className="flex gap-1.5"><IconCheck size={13} className="mt-0.5 shrink-0 text-[#00b37e]" /> US brand & partner</li>
                   <li className="flex gap-1.5"><IconCheck size={13} className="mt-0.5 shrink-0 text-[#00b37e]" /> US-market strategy</li>
@@ -681,7 +675,7 @@ export function ArtCta({ d, n = "06" }: { d: HomeData; n?: string }) {
     [IconCompass, "Roadmap you keep"],
   ];
   return (
-    <section id="start" aria-labelledby="cta-title" data-theme="paper" className="pb-16 sm:pb-20">
+    <section id="start" aria-labelledby="cta-title" data-theme="paper" className="pb-8 sm:pb-10">
       <div className={FC}>
         <div className="relative overflow-hidden rounded-[28px] shadow-[0_40px_90px_-40px_rgb(29_11_54/0.6)] ring-1 ring-white/70 sm:rounded-[32px]">
           <div className="absolute inset-0">

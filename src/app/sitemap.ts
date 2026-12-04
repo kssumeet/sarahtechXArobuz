@@ -7,7 +7,7 @@ import { posts } from "@/content/arobuz/blog";
 /** Only routes that exist and have content. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-12-04"); // last content change; update when pages change
-  const pages = ["", "/services", "/work", "/insights", "/about", "/free-audit", "/digital-products", "/contact", "/privacy-policy", "/terms-conditions"];
+  const pages = ["", "/services", "/work", "/insights", "/about", "/free-audit", "/tools", "/tools/seo-checker", "/tools/ads-calculator", "/tools/social-audit", "/digital-products", "/contact", "/privacy-policy", "/terms-conditions"];
   return [
     ...pages.map((path) => ({ url: `${siteUrl}${path}`, lastModified: now, changeFrequency: "monthly" as const, priority: path === "" ? 1 : 0.7 })),
     ...services.map((s) => ({ url: `${siteUrl}/services/${s.slug}`, lastModified: now, priority: 0.8 })),

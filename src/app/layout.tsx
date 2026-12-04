@@ -3,26 +3,27 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Cursor } from "@/components/layout/Cursor";
 import { motionBootScript } from "@/motion/env";
 import { company, siteUrl } from "@/content/site";
 
 // All three families are SIL Open Font License — self-hosted by next/font.
-// Saratech type — both SIL Open Font License, self-hosted by next/font.
+// Sarahtech type — both SIL Open Font License, self-hosted by next/font.
 // Display face: Bricolage Grotesque (variable name kept for the existing tokens).
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-jakarta", weight: ["500", "700", "800"], display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Saratech — Growth engines for ambitious businesses",
-    template: "%s — Saratech",
+    default: "Sarahtech — Growth engines for ambitious businesses",
+    template: "%s — Sarahtech",
   },
   description: company.proposition,
-  applicationName: "Saratech",
+  applicationName: "Sarahtech",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Saratech",
+    siteName: "Sarahtech",
     title: "We build the growth engines behind ambitious businesses.",
     description: company.proposition,
     url: "/",
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Cursor />
       </body>
     </html>
   );

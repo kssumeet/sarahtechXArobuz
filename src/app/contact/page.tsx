@@ -11,7 +11,7 @@ import { enquiryTypes, serviceOptions } from "./schema";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell us about your business and goals. Book a free strategy call with Saratech.",
+  description: "Tell us about your business and goals. Book a free strategy call with Sarahtech.",
   alternates: { canonical: "/contact" },
 };
 

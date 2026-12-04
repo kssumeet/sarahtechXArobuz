@@ -12,7 +12,7 @@ import { IconBook } from "@/components/ui/InfoIcons";
 
 export const metadata: Metadata = {
   title: "Insights",
-  description: "Articles, guides and stories on marketing, branding, SEO, social media and growth from the Saratech team.",
+  description: "Articles, guides and stories on marketing, branding, SEO, social media and growth from the Sarahtech team.",
   alternates: { canonical: "/insights" },
 };
 

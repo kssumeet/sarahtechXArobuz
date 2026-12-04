@@ -24,12 +24,12 @@ To block bad deploys, enable *Settings → Git → "Wait for checks"* in Vercel,
 
 | Variable | Needed for | Example |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | canonical URLs. Leave empty on Vercel; the production URL is used automatically | `https://saratech.com` |
+| `NEXT_PUBLIC_SITE_URL` | canonical URLs. Leave empty on Vercel; the production URL is used automatically | `https://sarahtech.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `1` only at launch on the final domain | `0` |
 | `RESEND_API_KEY` | team alert + auto-reply | `re_…` |
-| `LEAD_FROM_EMAIL` | sender, must be on a domain verified in Resend | `Saratech <hello@saratech.com>` |
-| `LEAD_NOTIFY_TO` | who gets lead alerts (comma-separated) | `sales@saratech.com,owner@…` |
-| `LEAD_REPLY_TO` | optional: where the lead's replies go | `sales@saratech.com` |
+| `LEAD_FROM_EMAIL` | sender, must be on a domain verified in Resend | `Sarahtech <hello@sarahtech.com>` |
+| `LEAD_NOTIFY_TO` | who gets lead alerts (comma-separated) | `sales@sarahtech.com,owner@…` |
+| `LEAD_REPLY_TO` | optional: where the lead's replies go | `sales@sarahtech.com` |
 | `LEAD_AUTOREPLY` | `0` switches off the auto-reply | `1` |
 | `SHEETS_WEBHOOK_URL` | Google Sheet log | `https://script.google.com/macros/s/…/exec` |
 | `SHEETS_WEBHOOK_SECRET` | must match the script's `SECRET` | long random string |

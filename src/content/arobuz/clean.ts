@@ -1,9 +1,9 @@
 import broken from "./broken-images.json";
 
 /**
- * The content in this folder was imported from arobuz.com. Saratech is the US brand
+ * The content in this folder was imported from arobuz.com. Sarahtech is the US brand
  * working in public partnership with Arobuz (owner's instruction, 2026-12-04):
- * - service / company copy is rebranded to Saratech (what Saratech offers);
+ * - service / company copy is rebranded to Sarahtech (what Sarahtech offers);
  * - case studies and articles keep Arobuz's name (keepBrand), because that work was
  *   delivered by Arobuz and is shown as the partnership's proof.
  * URLs (image hosting, links) are left untouched.
@@ -14,7 +14,7 @@ const dead = new Set(broken.broken);
 const URL_KEYS = new Set(["src", "href", "sourceUrl", "url", "clientWebsite", "logo", "favicon", "mapUrl", "directionsUrl", "calendlyUrl", "slug", "applyHref"]);
 
 export function rebrandText(s: string, { stripLocation = true, keepBrand = false } = {}): string {
-  const brand = keepBrand ? "Arobuz" : "Saratech";
+  const brand = keepBrand ? "Arobuz" : "Sarahtech";
   let t = s
     .replace(/[\w.+-]+@arobuz\.com/gi, "our team")
     .replace(/\bAROBUZ\s*(LLC|LLP)\b/g, brand)

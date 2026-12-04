@@ -39,7 +39,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     "@type": "BlogPosting",
     headline: p.title,
     datePublished: p.date ?? undefined,
-    author: { "@type": "Organization", name: "Saratech" },
+    author: { "@type": "Organization", name: "Sarahtech" },
     image: p.featuredImage?.src,
   };
 
@@ -65,7 +65,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             <p className="mt-4 flex flex-wrap items-center gap-2 text-[0.85rem] font-semibold text-[var(--text-muted)]">
               {formatDate(p.date) && <span className="rounded-full bg-white px-3 py-1 ring-1 ring-[var(--line)]">{formatDate(p.date)}</span>}
               <span className="rounded-full bg-white px-3 py-1 ring-1 ring-[var(--line)]">{readingTime(p)} min read</span>
-              <span className="rounded-full bg-white px-3 py-1 ring-1 ring-[var(--line)]">{p.author ?? "Saratech"}</span>
+              <span className="rounded-full bg-white px-3 py-1 ring-1 ring-[var(--line)]">{p.author ?? "Sarahtech"}</span>
             </p>
           </div>
           {p.featuredImage && (

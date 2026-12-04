@@ -6,13 +6,16 @@
  * billboards that always turn to face you.
  */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { runSeoCheck } from "@/app/tools/actions";
+import type { SeoResult } from "@/lib/tools/seo";
 import { gsap } from "@/motion/gsap";
 import { useScene } from "@/motion/useScene";
 import { Person } from "../art/Characters";
 import { QuickAudit } from "../art/QuickAudit";
 import { TrustStrip } from "../art/TrustStrip";
-import { IconEye, IconGlobe, IconHeart, IconSearch, IconStar, IconTarget, IconTrophy, IconTrend } from "@/components/ui/InfoIcons";
+import { IconCode, IconEye, IconGauge, IconGlobe, IconHeart, IconSearch, IconStar, IconTarget, IconTrophy, IconTrend } from "@/components/ui/InfoIcons";
+import { ArrowRight } from "@/components/ui/Icons";
 import type { HomeData } from "../award/data";
 
 type Pose = "wave" | "cheer" | "flag" | "tablet" | "megaphone";
@@ -79,13 +82,31 @@ function Tower({ b, i }: { b: Bar; i: number }) {
   );
 }
 
-function City({ d }: { d: HomeData }) {
-  const bars: Bar[] = [
-    { x: 40, y: 100, h: 70, c: "#ffb800", v: d.stats.views, l: "views", I: IconEye, who: "tablet" },
-    { x: 160, y: 194, h: 128, c: "#ff5a36", v: d.stats.leads, l: "leads", I: IconTarget },
-    { x: 280, y: 288, h: 186, c: "#ff2e7e", v: "100", l: "leads in a day", I: IconTrend },
-    { x: 400, y: 382, h: 240, c: "#7b2cff", v: "#1", l: "on Google", I: IconTrophy, who: "flag" },
+const SLOTS = [
+  { x: 40, y: 100, who: "tablet" as Pose },
+  { x: 160, y: 194 },
+  { x: 280, y: 288 },
+  { x: 400, y: 382, who: "flag" as Pose },
+];
+const proofBars = (d: HomeData): Bar[] => [
+  { ...SLOTS[0], h: 70, c: "#ffb800", v: d.stats.views, l: "views", I: IconEye },
+  { ...SLOTS[1], h: 128, c: "#ff5a36", v: d.stats.leads, l: "leads", I: IconTarget },
+  { ...SLOTS[2], h: 186, c: "#ff2e7e", v: "100", l: "leads in a day", I: IconTrend },
+  { ...SLOTS[3], h: 240, c: "#7b2cff", v: "#1", l: "on Google", I: IconTrophy },
+];
+const tone = (n: number) => (n >= 80 ? "#00b37e" : n >= 50 ? "#ffb800" : "#ff2e7e");
+/** The visitor's own scores, as bars: 0–100 maps to 24–240 px. */
+function scoreBars(r: Extract<SeoResult, { ok: true }>): Bar[] {
+  const vals: [number | undefined, string, typeof IconEye][] = [
+    [r.psi?.performance, "mobile speed", IconGauge],
+    [r.onPage, "on-page SEO", IconCode],
+    [r.psi?.seo, "Google SEO", IconSearch],
+    [r.score, "overall", IconTrophy],
   ];
+  return vals.map(([v, l, I], i) => ({ ...SLOTS[i], h: v == null ? 24 : Math.max(24, Math.round(v * 2.4)), c: v == null ? "#b9a9cf" : tone(v), v: v == null ? "–" : String(v), l, I }));
+}
+
+function City({ bars }: { bars: Bar[] }) {
   const coins: [number, number, number, typeof IconEye, string][] = [
     [150, 40, 150, IconHeart, "#ff2e7e"],
     [300, 140, 200, IconStar, "#ffb800"],
@@ -106,7 +127,7 @@ function City({ d }: { d: HomeData }) {
         <path data-road d="M10 90 C 40 110, 60 125, 83 143 S 170 215, 203 237 S 290 310, 323 331 S 410 405, 443 425 S 500 480, 520 520" fill="none" stroke="#1d0b36" strokeOpacity="0.25" strokeWidth="6" strokeDasharray="2 14" strokeLinecap="round" />
       </svg>
       {bars.map((b, i) => (
-        <Tower key={b.l} b={b} i={i} />
+        <Tower key={i} b={b} i={i} />
       ))}
       {/* ground characters */}
       <Billboard left={40} top={290} w={110} h={150}>
@@ -135,6 +156,31 @@ export function Hero3D({ d }: { d: HomeData }) {
   const root = useRef<HTMLElement>(null);
   const fit = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.62);
+  const [scan, setScan] = useState<{ site: string; res: SeoResult | null } | null>(null);
+  const [busy, start] = useTransition();
+  const done = scan?.res?.ok ? scan.res : null;
+  const bars = done ? scoreBars(done) : proofBars(d);
+  const runScan = (site: string) => {
+    setScan({ site, res: null });
+    start(async () => {
+      const res = await runSeoCheck(site);
+      if (res.ok) sessionStorage.setItem("sarahtech-seo-result", JSON.stringify(res));
+      setScan({ site, res });
+    });
+  };
+
+  // Bars: pulse while scanning, then rise to the visitor's real scores (or back to the proof bars).
+  useEffect(() => {
+    const els = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-bar]") ?? []);
+    if (!scan) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (busy) {
+      if (reduce) return;
+      const tws = els.map((el, i) => gsap.to(el, { ["--h" as string]: 60 + ((i * 53) % 150), duration: 0.55, ease: "sine.inOut", repeat: -1, yoyo: true, delay: i * 0.12 }));
+      return () => tws.forEach((t) => t.kill());
+    }
+    els.forEach((el, i) => gsap.to(el, { ["--h" as string]: bars[i]?.h ?? 0, duration: reduce ? 0 : 1.2, ease: "elastic.out(1,0.6)", delay: reduce ? 0 : i * 0.1 }));
+  }, [busy, scan]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // fit the fixed-size 3D scene to its column
   useEffect(() => {
@@ -182,10 +228,10 @@ export function Hero3D({ d }: { d: HomeData }) {
 
   return (
     <section ref={root} id="top" aria-labelledby="hero-title" data-theme="paper" data-guide="wave|Hi! Move your mouse over the city." className="relative overflow-x-clip pt-20 pb-2 sm:pt-24 lg:pb-0">
-      <div className="mx-auto grid w-[calc(100%-1.5rem)] max-w-[1500px] items-center gap-4 sm:w-[calc(100%-3rem)] lg:grid-cols-[0.9fr_1.1fr] lg:gap-0">
+      <div className="site site-pad grid items-center gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-0">
         <div className="relative z-10 min-w-0">
           <p data-fade className="inline-flex items-center gap-2 rounded-full bg-[#1d0b36] px-3.5 py-1.5 text-[0.75rem] font-bold text-white sm:text-[0.8125rem]">
-            <IconGlobe size={15} className="text-[#ffd23f]" /> Saratech × Arobuz · growth marketing for US brands
+            <IconGlobe size={15} className="text-[#ffd23f]" /> Sarahtech × Arobuz · growth marketing for US brands
           </p>
           <h1 id="hero-title" className="mt-5 font-display text-[clamp(2.2rem,1.3rem+2.4vw,3.8rem)] leading-[0.98] font-extrabold tracking-[-0.05em] text-[#1d0b36]">
             <span data-line className="block overflow-clip pb-[0.06em]">
@@ -198,10 +244,42 @@ export function Hero3D({ d }: { d: HomeData }) {
             </span>
           </h1>
           <p data-fade className="mt-4 max-w-[42ch] text-[1rem] leading-relaxed font-medium text-[#1d0b36]/80 sm:text-[1.0625rem]">
-            Arobuz’s proven growth team, now working for American brands through Saratech.
+            Arobuz’s proven growth team, now working for American brands through Sarahtech.
           </p>
           <div data-fade className="mt-6 max-w-[500px]">
-            <QuickAudit />
+            <QuickAudit onScan={runScan} busy={busy} />
+          </div>
+          <div aria-live="polite">
+            {scan && busy && (
+              <p className="mt-3 flex max-w-[500px] items-center gap-2.5 rounded-2xl bg-white/85 px-4 py-3 text-[0.9rem] font-semibold text-[#1d0b36] backdrop-blur">
+                <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-[#7b2cff]" />
+                Scanning {scan.site}: page, SEO tags and Google’s mobile test. About 30 seconds.
+              </p>
+            )}
+            {scan?.res && !scan.res.ok && !busy && <p className="mt-3 max-w-[500px] rounded-2xl bg-white/90 px-4 py-3 text-[0.9rem] font-semibold text-[#b0003f]">{scan.res.error}</p>}
+            {done && !busy && (
+              <div className="mt-3 max-w-[500px] rounded-[20px] bg-white p-4 shadow-[0_20px_40px_-24px_rgb(29_11_54/0.6)] ring-1 ring-[var(--line)]">
+                <p className="flex flex-wrap items-baseline gap-x-2 text-[0.95rem] font-bold text-[#1d0b36]">
+                  <span className="font-display text-[1.6rem] leading-none font-extrabold" style={{ color: tone(done.score) }}>
+                    {done.score}/100
+                  </span>
+                  <span className="min-w-0 truncate">{done.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                </p>
+                {(() => {
+                  const top = done.checks.filter((c) => !c.pass && c.weight > 0).sort((a, b) => b.weight - a.weight)[0];
+                  return <p className="mt-1.5 text-[0.88rem] text-[var(--text-muted)]">{top ? <>Top fix: <b className="text-[#1d0b36]">{top.label}</b>. {top.fix}</> : "No urgent issues found. Nice work."}</p>;
+                })()}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Link href="/tools/seo-checker" className="btn btn-primary !min-h-[40px] !px-4 text-[0.88rem]">
+                    See the full report <ArrowRight size={15} />
+                  </Link>
+                  <Link href="/contact" className="btn btn-secondary !min-h-[40px] !px-4 text-[0.88rem]">
+                    Get help fixing it
+                  </Link>
+                </div>
+                {!done.psi && <p className="mt-2 text-[0.75rem] text-[var(--text-muted)]">Google’s speed test didn’t respond this time, so speed isn’t scored.</p>}
+              </div>
+            )}
           </div>
           <div data-fade className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.875rem] font-semibold text-[#1d0b36]">
             <span>Free 60-min strategy call, no obligation</span>
@@ -212,7 +290,7 @@ export function Hero3D({ d }: { d: HomeData }) {
           <TrustStrip className="mt-3" />
         </div>
 
-        <div ref={fit} className="relative flex min-w-0 items-center justify-center" style={{ height: 640 * scale }} aria-label="A 3D city of growth bars: views, leads, 100 leads in a day, and number one on Google">
+        <div ref={fit} className="relative flex min-w-0 items-center justify-center" style={{ height: 640 * scale }} aria-label={done ? `Your website scores as 3D bars: ${bars.map((b) => `${b.l} ${b.v}`).join(", ")}` : "A 3D city of growth bars: views, leads, 100 leads in a day, and number one on Google"}>
           {/* stage light: a soft glow pool + rings so the city sits in a lit space, not on flat pink */}
           <div aria-hidden data-glow className="pointer-events-none absolute inset-[-8%] -z-10">
             <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.75),rgb(255_210_63/0.35)_38%,transparent_68%)] blur-2xl" />
@@ -222,7 +300,7 @@ export function Hero3D({ d }: { d: HomeData }) {
           </div>
           <div style={{ perspective: "1600px", transform: `translateY(${110 * scale}px) scale(${scale})`, transformOrigin: "50% 50%" }} className="shrink-0">
             <div data-lift style={{ transformStyle: "preserve-3d" }}>
-              <City d={d} />
+              <City bars={bars} />
             </div>
           </div>
         </div>

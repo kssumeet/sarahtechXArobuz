@@ -127,7 +127,7 @@ export function Statement({ stats }: { stats: StatTile[] }) {
     <section ref={root} aria-labelledby="statement-title" data-theme="paper" className="section pt-8">
       <div className="container-wide">
         <h2 id="statement-title" className="sr-only">
-          Why brands work with Saratech
+          Why brands work with Sarahtech
         </h2>
         <p className="sr-only">{plain}</p>
         <p

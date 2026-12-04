@@ -207,7 +207,7 @@ export function StatsBand() {
     { v: String(services.length), l: "Services under one roof", I: IconRepeat },
   ];
   return (
-    <section aria-label="Saratech in numbers" data-theme="paper" className="py-[var(--space-block)]">
+    <section aria-label="Sarahtech in numbers" data-theme="paper" className="py-[var(--space-block)]">
       <div className="container-wide">
         <div className="grad-bg relative overflow-hidden rounded-[32px] p-6 text-white md:p-10">
           <div aria-hidden className="absolute -top-20 -right-10 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
@@ -322,7 +322,7 @@ export function WhyUs() {
           </span>
         </div>
         <div className="col-span-full lg:col-span-6 lg:col-start-7">
-          <Head label="Why Saratech" tone="#ff5a36" title={<span id="why-title">Built around your goals, not our templates.</span>} intro={arobuzHome.whyUs.body} />
+          <Head label="Why Sarahtech" tone="#ff5a36" title={<span id="why-title">Built around your goals, not our templates.</span>} intro={arobuzHome.whyUs.body} />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {points.map((p, i) => {
               const I = icons[i];
@@ -370,7 +370,7 @@ export function Comparison() {
   return (
     <section aria-labelledby="cmp-title" data-theme="paper" className="section">
       <div className="container-wide">
-        <Head label="Compare" tone="#00b37e" title={<span id="cmp-title">Why brands switch to Saratech</span>} intro="One integrated team instead of juggling several agencies and freelancers." />
+        <Head label="Compare" tone="#00b37e" title={<span id="cmp-title">Why brands switch to Sarahtech</span>} intro="One integrated team instead of juggling several agencies and freelancers." />
         <div data-reveal="rise" className="mt-10 overflow-x-auto rounded-[26px] border border-[var(--line)] bg-white shadow-[var(--shadow-soft)]">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
@@ -379,7 +379,7 @@ export function Comparison() {
                   What you get
                 </th>
                 <th scope="col" className="grad-bg w-[20%] p-5 text-center font-display text-[1.05rem] font-extrabold text-white">
-                  Saratech
+                  Sarahtech
                 </th>
                 <th scope="col" className="w-[20%] p-5 text-center font-display text-[1rem] font-bold text-[var(--text-muted)]">
                   Typical agency

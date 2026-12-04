@@ -9,7 +9,7 @@ import { IconChart, IconClipboard, IconCode, IconCompass, IconCursor, IconGauge,
 
 export const metadata: Metadata = {
   title: "Free marketing audit",
-  description: "Get a free audit of your website, search, ads, social and content, with a prioritised list of fixes from the Saratech × Arobuz team.",
+  description: "Get a free audit of your website, search, ads, social and content, with a prioritised list of fixes from the Sarahtech × Arobuz team.",
   alternates: { canonical: "/free-audit" },
 };
 

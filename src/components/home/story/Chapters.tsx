@@ -39,7 +39,7 @@ export function Prologue() {
       <div className="container-grid w-full items-center gap-y-12">
         <div className="col-span-full lg:col-span-7">
           <p data-anim data-p-fade className="t-label text-[#2a45e8]">
-            Saratech · a short story about growth
+            Sarahtech · a short story about growth
           </p>
           <h1 id="prologue-title" className="mt-6 font-display text-[clamp(3rem,1.2rem+7vw,8.5rem)] leading-[0.92] font-extrabold tracking-[-0.05em] text-[#0b1530]">
             <span className="mask-line">

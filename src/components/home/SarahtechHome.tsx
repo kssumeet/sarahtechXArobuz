@@ -1,6 +1,6 @@
 /**
- * Saratech homepage sections — original layout, built on the company's real
- * content and work (imported, rebranded to Saratech).
+ * Sarahtech homepage sections — original layout, built on the company's real
+ * content and work (imported, rebranded to Sarahtech).
  */
 import Link from "next/link";
 import Image from "@/components/ui/RemoteImage";
@@ -251,7 +251,7 @@ export function Process() {
 }
 
 /* --------------------------------------------------------------- WHY US */
-export function WhySaratech() {
+export function WhySarahtech() {
   const items = arobuzHome.differentiators;
   const img = pick("aranya-niran")?.coverImage ?? pick("greenverz")?.coverImage;
   return (
@@ -271,7 +271,7 @@ export function WhySaratech() {
           </div>
         </div>
         <div className="col-span-full lg:col-span-6 lg:col-start-7">
-          <p data-reveal="rise" className="t-label signal-text">Why Saratech</p>
+          <p data-reveal="rise" className="t-label signal-text">Why Sarahtech</p>
           <h2 id="why-title" className="t-display-l mt-3">
             Built around <span className="gradient-text">your goals</span>, not our templates.
           </h2>

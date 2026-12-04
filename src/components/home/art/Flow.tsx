@@ -67,7 +67,7 @@ export function Rail({ items }: { items: { id: string; label: string }[] }) {
 }
 
 /**
- * Page-wide motion: frosted panels rise and settle as they scroll in, and anything marked
+ * Page-wide motion: frosted panels rise straight up as they scroll in (no tilt/scale, so edges stay aligned), and anything marked
  * [data-float="0.3"] drifts at its own speed (parallax). Off under reduced motion.
  */
 export function PageFx() {
@@ -75,7 +75,7 @@ export function PageFx() {
   useScene(root, (profile) => {
     if (profile !== "full") return;
     document.querySelectorAll<HTMLElement>("[data-panel]").forEach((el) => {
-      gsap.fromTo(el, { y: 90, scale: 0.94, rotate: -1.2 }, { y: 0, scale: 1, rotate: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 65%", scrub: 0.6 } });
+      gsap.fromTo(el, { y: 48 }, { y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 65%", scrub: 0.6 } });
     });
     document.querySelectorAll<HTMLElement>("[data-float]").forEach((el) => {
       const s = parseFloat(el.dataset.float || "0.3");

@@ -56,7 +56,7 @@ export const arobuzHome = {
     new Set(((findHome((x) => (x.heading ?? "").startsWith("Magic made here")) as { embeds?: string[] } | undefined)?.embeds ?? []).map((u) => u.replace(/\/$/, ""))),
   ),
   whyUs: (() => {
-    const s = findHome((x) => /^Why (AROBUZ|Saratech)/i.test(x.heading ?? ""));
+    const s = findHome((x) => /^Why (AROBUZ|Sarahtech)/i.test(x.heading ?? ""));
     return { heading: clean(s?.heading), body: clean(s?.body?.[0]) };
   })(),
   howToChoose: (() => {

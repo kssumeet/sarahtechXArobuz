@@ -60,10 +60,10 @@ export function ContactForm({ defaults, email, source = "website-contact" }: { d
   useEffect(() => {
     if (startedRef.current && !startedRef.current.value) startedRef.current.value = String(Date.now());
     // Website handed over by the homepage "free growth plan" box (kept out of the URL).
-    const handed = sessionStorage.getItem("saratech-website");
+    const handed = sessionStorage.getItem("sarahtech-website");
     const field = document.getElementById("website") as HTMLInputElement | null;
     if (handed && field && !field.value) field.value = handed;
-    sessionStorage.removeItem("saratech-website");
+    sessionStorage.removeItem("sarahtech-website");
   }, []);
   useEffect(() => {
     if (state.status === "invalid" || state.status === "error" || state.status === "not_configured") summaryRef.current?.focus();
@@ -77,7 +77,7 @@ export function ContactForm({ defaults, email, source = "website-contact" }: { d
           <span className="node" data-active="true" aria-hidden /> Received
         </p>
         <h2 ref={successRef} tabIndex={-1} className="t-display-m mt-6 outline-none">
-          Thank you — your enquiry is with the Saratech team.
+          Thank you — your enquiry is with the Sarahtech team.
         </h2>
         <p className="t-body-l muted mt-6 max-w-[48ch]">We’ll reply by email. If it’s urgent, write to us directly.</p>
       </div>

@@ -10,7 +10,7 @@ import { IconQuote, IconTrophy } from "@/components/ui/InfoIcons";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies from Arobuz, Saratech’s partner: branding, social media, SEO, websites and performance marketing for 100+ brands.",
+  description: "Case studies from Arobuz, Sarahtech’s partner: branding, social media, SEO, websites and performance marketing for 100+ brands.",
   alternates: { canonical: "/work" },
 };
 
@@ -33,7 +33,7 @@ export default function WorkPage() {
                 {caseStudies.length} growth stories, <span className="grad-text">results included.</span>
               </h1>
               <p className="mt-4 max-w-[54ch] text-[0.98rem] leading-relaxed text-[var(--text-muted)] sm:text-[1.0625rem]">
-                Real projects delivered by Arobuz, Saratech’s partner: branding, social, SEO, websites and paid ads, with the results as they were published. Filter by service to find work like yours.
+                Real projects delivered by Arobuz, Sarahtech’s partner: branding, social, SEO, websites and paid ads, with the results as they were published. Filter by service to find work like yours.
               </p>
             </div>
             <div className="relative hidden h-44 md:block" aria-hidden>
