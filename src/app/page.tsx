@@ -1,69 +1,50 @@
-import Image from "next/image";
+/**
+ * Saratech homepage, v16 = the owner's chosen mix: the v14 3D hero (bar-chart city that tilts with
+ * the cursor) on top of the full v13 page (frosted panels, numbered threads and chapter rail,
+ * proof infographics, brands + client list, services hub, process walker, client voices, CTA).
+ * v15 (Story3D, Tiles, LogoWorld) was rejected: "previous ones were better".
+ */
+import { homeData } from "@/components/home/award/data";
+import { ArtCta, Brands, HowWeWork, Results, ServiceGrid, Voices } from "@/components/home/art/ArtHome";
+import { ArtBackdrop, PageFx, Rail, Thread } from "@/components/home/art/Flow";
+import { Hero3D } from "@/components/home/v14/Hero3D";
+import { BuildsSection } from "@/components/work/ProjectShowcase";
+import { company, siteUrl } from "@/content/site";
 
-export default function Home() {
+const chapters = [
+  { id: "top", label: "Intro" },
+  { id: "results", label: "Proof" },
+  { id: "brands", label: "Brands" },
+  { id: "builds", label: "Websites" },
+  { id: "services", label: "Services" },
+  { id: "how", label: "How we work" },
+  { id: "clients", label: "Clients" },
+  { id: "start", label: "Start" },
+];
+
+export default function HomePage() {
+  const d = homeData();
+  const jsonLd = { "@context": "https://schema.org", "@type": "Organization", name: company.name, url: siteUrl, description: company.proposition };
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="on-art relative isolate">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ArtBackdrop />
+      <PageFx />
+      <Rail items={chapters} />
+      <Hero3D d={d} />
+      <Results d={d} />
+      <Thread n="02" label="Who we’ve grown" href="#brands" />
+      <Brands d={d} />
+      <Thread n="03" label="Websites we built" href="#builds" />
+      <BuildsSection n="03" compact />
+      <Thread n="04" label="How we do it" href="#services" />
+      <ServiceGrid d={d} n="04" />
+      <Thread n="05" label="The process" href="#how" />
+      <HowWeWork n="05" />
+      <Thread n="06" label="What clients say" href="#clients" />
+      <Voices d={d} n="06" />
+      <Thread n="07" label="Your turn" href="#start" />
+      <ArtCta d={d} n="07" />
     </div>
   );
 }

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Route check (every sitemap URL returns 200, legacy URLs redirect)
+        run: |
+          npx next start -p 3211 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3211 && break; sleep 2; done
+          node scripts/check-routes.mjs http://localhost:3211
