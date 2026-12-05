@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { homeData } from "@/components/home/award/data";
 import { ArtCta, F, Kicker, tone } from "@/components/home/art/ArtHome";
@@ -7,11 +8,11 @@ import { tools } from "@/components/tools/tools";
 import { IconChart, IconGauge, IconMegaphone, IconSearch } from "@/components/ui/InfoIcons";
 import { ArrowRight } from "@/components/ui/Icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free marketing tools",
   description: "Free website & SEO checker, ads ROI calculator and social profile scorecard from Sarahtech.",
-  alternates: { canonical: "/tools" },
-};
+  path: "/tools",
+});
 
 const icon = { "seo-checker": IconSearch, "ads-calculator": IconChart, "social-audit": IconMegaphone } as const;
 

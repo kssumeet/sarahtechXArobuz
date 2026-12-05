@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { SeoChecker } from "@/components/tools/SeoChecker";
 
 // Google's speed test can take up to ~40 s; give the server action room to finish.
 export const maxDuration = 60;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free website & SEO checker",
   description: "Check your website’s SEO and mobile speed for free: Google PageSpeed results plus 16 on-page checks, with a prioritised list of fixes.",
-  alternates: { canonical: "/tools/seo-checker" },
-};
+  path: "/tools/seo-checker",
+});
 
 export default function Page() {
   return (

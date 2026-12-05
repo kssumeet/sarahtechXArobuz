@@ -40,6 +40,7 @@ import { Bubble, Person } from "@/components/home/art/Characters";
 import { LogoMarquee } from "@/components/home/art/Scenes";
 import { MotionToggle } from "./MotionToggle";
 import { TrustStrip } from "@/components/home/art/TrustStrip";
+import { WhatsAppIcon, whatsappHref } from "./WhatsApp";
 
 type Ico = (p: { size?: number; className?: string }) => React.ReactNode;
 const svcIcon: Record<string, Ico> = {
@@ -65,6 +66,7 @@ export function Footer() {
   const year = 2026;
   const work = caseStudies.filter((c) => c.coverImage && ["zukpack", "meena-elements", "royal-ritz", "ntpl"].includes(c.slug)).slice(0, 4);
   const logos = arobuzHome.clientLogos.map((l) => l.src);
+  const wa = whatsappHref();
   const marquee = "Let’s make your brand take flight ✦ Book a strategy call ✦ ";
 
   return (
@@ -133,7 +135,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            {(company.email || company.phone || company.address) && (
+            {(company.email || company.phone || wa || company.address) && (
               <ul className="mt-4 space-y-1.5 text-[0.875rem] text-white/80">
                 {company.email && (
                   <li>
@@ -146,6 +148,13 @@ export function Footer() {
                   <li>
                     <a href={`tel:${company.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 hover:text-white">
                       <IconPhone size={15} className="text-[#ffd23f]" /> {company.phone}
+                    </a>
+                  </li>
+                )}
+                {wa && (
+                  <li>
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
+                      <WhatsAppIcon size={15} className="text-[#25d366]" /> WhatsApp {company.whatsapp}
                     </a>
                   </li>
                 )}

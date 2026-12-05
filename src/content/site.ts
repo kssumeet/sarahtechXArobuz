@@ -12,6 +12,9 @@ export const company = {
   country: "USA",
   email: null as string | null,
   phone: null as string | null,
+  /** WhatsApp number in international format, e.g. "+1 555 123 4567". When set, a chat button
+   *  appears on every page, in the footer and on the contact page. Real number only. */
+  whatsapp: null as string | null,
   address: null as string | null,
 } as const;
 

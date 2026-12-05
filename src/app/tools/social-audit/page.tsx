@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { SocialScorecard } from "@/components/tools/SocialScorecard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free social media profile scorecard",
   description: "Score your Instagram, Facebook, LinkedIn, TikTok, YouTube or X profile in 2 minutes and see what to fix first.",
-  alternates: { canonical: "/tools/social-audit" },
-};
+  path: "/tools/social-audit",
+});
 
 export default function Page() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { caseStudies, workFilters, workListing } from "@/content/arobuz/caseStudies";
 import { homeData } from "@/components/home/award/data";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -8,11 +9,11 @@ import { ArtBackdrop, PageFx, Thread } from "@/components/home/art/Flow";
 import { Bubble, Person } from "@/components/home/art/Characters";
 import { IconQuote, IconTrophy } from "@/components/ui/InfoIcons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
   description: "Case studies from Arobuz, Sarahtech’s partner: branding, social media, SEO, websites and performance marketing for 100+ brands.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   const d = homeData();

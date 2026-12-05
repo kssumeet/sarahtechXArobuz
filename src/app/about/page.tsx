@@ -4,6 +4,7 @@
  * US brand; the track record shown is Arobuz's published work.
  */
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { services } from "@/content/arobuz/services";
 import Link from "next/link";
 import Image from "@/components/ui/RemoteImage";
@@ -31,11 +32,11 @@ import {
   IconUsers,
 } from "@/components/ui/InfoIcons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: "Sarahtech is the US partner of Arobuz, the growth agency behind 100+ brands. Strategy built for the US market, delivered by a proven team.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 /** First two sentences, so each card reads in a glance. */
 const brief = (t?: string | null) => (t ?? "").match(/[^.!?]+[.!?]+/g)?.slice(0, 2).join("").trim() ?? t ?? "";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "@/components/ui/RemoteImage";
 import { posts, formatDate, readingTime, summary } from "@/content/arobuz/blog";
@@ -10,11 +11,11 @@ import { InsightsGrid, type InsightCard } from "@/components/insights/InsightsGr
 import { ArrowRight } from "@/components/ui/Icons";
 import { IconBook } from "@/components/ui/InfoIcons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Insights",
   description: "Articles, guides and stories on marketing, branding, SEO, social media and growth from the Sarahtech team.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   const d = homeData();

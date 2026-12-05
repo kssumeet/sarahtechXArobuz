@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { company } from "@/content/site";
 import { homeData } from "@/components/home/award/data";
 import { F, H2, Kicker, StatTiles, tone } from "@/components/home/art/ArtHome";
@@ -7,11 +8,11 @@ import { Bubble, Person } from "@/components/home/art/Characters";
 import { ContactForm } from "../contact/ContactForm";
 import { IconChart, IconClipboard, IconCode, IconCompass, IconCursor, IconGauge, IconMegaphone, IconPen, IconSearch, IconTarget } from "@/components/ui/InfoIcons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free marketing audit",
   description: "Get a free audit of your website, search, ads, social and content, with a prioritised list of fixes from the Sarahtech × Arobuz team.",
-  alternates: { canonical: "/free-audit" },
-};
+  path: "/free-audit",
+});
 
 /** What the audit looks at. Describes the review itself; no promised outcomes or numbers. */
 const checks = [

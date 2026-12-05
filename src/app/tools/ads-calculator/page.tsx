@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ToolShell } from "@/components/tools/ToolShell";
 import { AdsCalculator } from "@/components/tools/AdsCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free ads ROI calculator",
   description: "Work out your cost per click, cost per lead, ROAS and break-even ROAS from your own ad numbers, then model what-if improvements.",
-  alternates: { canonical: "/tools/ads-calculator" },
-};
+  path: "/tools/ads-calculator",
+});
 
 export default function Page() {
   return (

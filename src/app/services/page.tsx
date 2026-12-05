@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { services, servicesOverview } from "@/content/arobuz/services";
 import { homeData } from "@/components/home/award/data";
@@ -10,11 +11,11 @@ import { Bubble, Person } from "@/components/home/art/Characters";
 import { ArrowRight } from "@/components/ui/Icons";
 import { IconCart, IconCode, IconCompass, IconLayers, IconMegaphone, IconSpark, IconTrend } from "@/components/ui/InfoIcons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Services",
   description: servicesOverview.metaDescription ?? "Growth marketing services for US brands from Sarahtech, delivered with Arobuz.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 /** First n sentences of a paragraph. */
 const brief = (t: string | null | undefined, n = 2) => (t ? (t.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [t]).slice(0, n).join("").trim() : "");

@@ -4,6 +4,7 @@
  * credited to Arobuz, Sarahtech's partner.
  */
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "@/components/ui/RemoteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,12 +43,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = getCaseStudy(slug);
   if (!c) return {};
-  return {
+  return pageMeta({
     title: `${c.client}: case study`,
-    description: (c.summary ?? c.title).slice(0, 155),
-    alternates: { canonical: `/work/${c.slug}` },
-    openGraph: { images: c.coverImage ? [c.coverImage.src] : undefined },
-  };
+    description: c.summary ?? c.title,
+    path: `/work/${c.slug}`,
+    image: c.coverImage?.src,
+  });
 }
 
 const svcIcon = (s: string) =>

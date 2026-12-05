@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts, getPost, formatDate, readingTime, summary } from "@/content/arobuz/blog";
@@ -20,12 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return {
+  return pageMeta({
     title: p.title,
     description: summary(p, 155),
-    alternates: { canonical: `/insights/${p.slug}` },
-    openGraph: { type: "article", title: p.title, images: p.featuredImage ? [p.featuredImage.src] : undefined },
-  };
+    path: `/insights/${p.slug}`,
+    image: p.featuredImage?.src,
+    type: "article",
+  });
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

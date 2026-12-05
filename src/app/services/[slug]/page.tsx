@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "@/components/ui/RemoteImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: s.seoTitle || s.name, description: s.metaDescription ?? s.intro[0], alternates: { canonical: `/services/${s.slug}` } };
+  return pageMeta({ title: s.seoTitle || s.name, description: s.metaDescription ?? s.intro[0] ?? s.name, path: `/services/${s.slug}` });
 }
 
 /** First n sentences of a paragraph: keeps panels scannable. */

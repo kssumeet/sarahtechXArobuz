@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { arobuzDigitalProducts } from "@/content/arobuz/core";
 import { PageHero, SectionBlock } from "@/components/content/Prose";
 import { Button } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Digital products",
   description: "Free guidebooks and checklists to improve your website, ad creatives and brand.",
-  alternates: { canonical: "/digital-products" },
-};
+  path: "/digital-products",
+});
 
 export default function DigitalProductsPage() {
   const sections = arobuzDigitalProducts.sections.filter((s) => !s.pageBanner);

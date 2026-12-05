@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/layout/Cursor";
+import { WhatsAppButton } from "@/components/layout/WhatsApp";
 import { motionBootScript } from "@/motion/env";
 import { company, siteUrl } from "@/content/site";
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
         <Cursor />
       </body>
     </html>

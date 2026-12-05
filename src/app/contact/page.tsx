@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { company } from "@/content/site";
 import { homeData } from "@/components/home/award/data";
@@ -7,13 +8,14 @@ import { ArtBackdrop } from "@/components/home/art/Flow";
 import { Bubble, Person } from "@/components/home/art/Characters";
 import { IconCalendar, IconClipboard, IconCompass, IconMail, IconMessage, IconPhone, IconBuilding } from "@/components/ui/InfoIcons";
 import { ContactForm } from "./ContactForm";
+import { WhatsAppIcon, whatsappHref } from "@/components/layout/WhatsApp";
 import { enquiryTypes, serviceOptions } from "./schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Tell us about your business and goals. Book a free strategy call with Sarahtech.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -42,9 +44,11 @@ const steps = [
 
 export default function ContactPage({ searchParams }: { searchParams: SearchParams }) {
   const d = homeData();
+  const wa = whatsappHref();
   const details = [
     company.email && { I: IconMail, k: "Email", v: <a href={`mailto:${company.email}`} className="font-bold hover:text-[#7b2cff]">{company.email}</a> },
     company.phone && { I: IconPhone, k: "Phone", v: <a href={`tel:${company.phone.replace(/[^\d+]/g, "")}`} className="font-bold hover:text-[#7b2cff]">{company.phone}</a> },
+    wa && { I: WhatsAppIcon, k: "WhatsApp", v: <a href={wa} target="_blank" rel="noopener noreferrer" className="font-bold hover:text-[#7b2cff]">Chat with us · {company.whatsapp}</a> },
     company.address && { I: IconBuilding, k: "Office", v: <span className="font-bold">{company.address}</span> },
   ].filter(Boolean) as { I: typeof IconMail; k: string; v: React.ReactNode }[];
 
